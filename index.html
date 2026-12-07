@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRU AI Admissions Counselor</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for premium aesthetic icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Settings Header -->
+        <header>
+            <div class="logo">
+                <i class="ph ph-graduation-cap"></i>
+                <span>MRU Voice AI</span>
+            </div>
+            <button id="settingsBtn" class="icon-btn" title="API Settings">
+                <i class="ph ph-gear"></i>
+            </button>
+        </header>
+
+        <!-- Main Call Interface -->
+        <main class="call-interface">
+            <div class="status-text" id="statusText">Agent is offline</div>
+            
+            <div class="visualizer-container">
+                <div class="orb" id="voiceOrb">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                    <i class="ph-fill ph-microphone" id="micIcon"></i>
+                </div>
+            </div>
+
+            <div class="transcript-container">
+                <p id="userTranscript" class="transcript user">...</p>
+                <p id="aiTranscript" class="transcript ai">Ready to assist you.</p>
+            </div>
+
+            <div class="controls">
+                <button id="callBtn" class="call-btn start-call">
+                    <i class="ph-fill ph-phone-call"></i>
+                    <span id="callBtnText">Start Call</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- API Key Modal -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2>Configuration</h2>
+                    <button id="closeSettingsBtn" class="icon-btn"><i class="ph ph-x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-desc">To make this demo work purely in your browser for free, enter a Gemini API Key. It stays on your device and is never sent to any server other than Google's API.</p>
+                    <div class="input-group">
+                        <label for="apiKey">Gemini API Key</label>
+                        <input type="password" id="apiKey" placeholder="AIzaSy...">
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="help-link">Get a free key here</a>
+                    </div>
+                    <div class="input-group">
+                        <label for="systemPrompt">Agent Prompt (Instructions)</label>
+                        <textarea id="systemPrompt" rows="6">You are an AI Admissions Counselor for Mallareddy University (MRU), Maisammaguda. Your job is to answer queries from prospective students about courses, fees, and placements. Be highly polite, concise, and professional. 
+
+Context:
+- Courses: B.Tech (CSE, IT, ECE), MBA, BBA.
+- Fees: Approx ₹1,00,000 per year for B.Tech.
+- Placements: Highest package is 14 LPA, average is 5 LPA. Top recruiters include TCS, Infosys, Amazon.
+Answer in 1-2 short sentences so the conversation flows naturally.</textarea>
+                    </div>
+                    <button id="saveSettingsBtn" class="primary-btn">Save & Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
