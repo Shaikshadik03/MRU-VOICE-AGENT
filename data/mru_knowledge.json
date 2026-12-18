@@ -1,0 +1,75 @@
+{
+  "institution": "Malla Reddy University (MRU)",
+  "short_name": "MRU",
+  "campus_address": "Maisammaguda, Dulapally, Hyderabad, Telangana 500100, India",
+  "official_website": "https://www.mallareddyuniversity.ac.in",
+  "verified_at": "2026-12-18",
+  "prototype_notice": "Unofficial student-built AI admissions counselor prototype. Always verify official fees, eligibility rules, scholarship criteria, and annual placement reports directly on mallareddyuniversity.ac.in or with the MRU Admissions Office.",
+  "official_contacts": {
+    "phones": [
+      "+91-94971-94971",
+      "+91-91778-78365"
+    ],
+    "admissions_email": "admissions@mallareddyuniversity.ac.in",
+    "general_email": "info@mallareddyuniversity.ac.in"
+  },
+  "schools": [
+    {
+      "name": "School of Engineering",
+      "programs": [
+        "B.Tech Computer Science and Engineering (CSE)",
+        "B.Tech CSE (Artificial Intelligence & Machine Learning)",
+        "B.Tech CSE (Data Science)",
+        "B.Tech CSE (Cyber Security)",
+        "B.Tech Electronics and Communication Engineering (ECE)",
+        "B.Tech Mechanical Engineering",
+        "B.Tech Civil Engineering",
+        "M.Tech Programs"
+      ]
+    },
+    {
+      "name": "School of Agriculture Sciences",
+      "programs": [
+        "B.Sc. (Hons.) Agriculture (ICAR-accredited)"
+      ]
+    },
+    {
+      "name": "School of Management",
+      "programs": [
+        "BBA",
+        "BBA (Hons.)",
+        "MBA"
+      ]
+    },
+    {
+      "name": "School of Allied Health Sciences",
+      "programs": [
+        "Bachelor of Physiotherapy (BPT)",
+        "Master of Physiotherapy (MPT)",
+        "Paramedical & Allied Health Programs (e.g., Radiology & Imaging Technology, Optometry)"
+      ]
+    },
+    {
+      "name": "School of Sciences & Arts",
+      "programs": [
+        "B.Sc. Programs",
+        "M.Sc. Programs",
+        "BA / MA / Public Policy Programs"
+      ]
+    }
+  ],
+  "admissions_overview": {
+    "application_mode": "Online applications are accepted via the official portal at https://www.mallareddyuniversity.ac.in.",
+    "entrance_exams": "Eligibility depends on the chosen program and may consider qualifying 10+2 / graduation marks along with entrance exams such as TG EAPCET, JEE Main, GATE, TG ICET, or university admission guidelines.",
+    "scholarships": "Merit-based scholarships are subject to current academic year university policy; confirm eligibility with the MRU Admissions Office."
+  },
+  "fees_policy": "Program-wise tuition, hostel, and transport fees vary by school and academic year and are intentionally not hardcoded here. Check the official MRU Fee Structure page on mallareddyuniversity.ac.in or contact admissions@mallareddyuniversity.ac.in / +91-94971-94971.",
+  "placements_overview": "MRU has a Training & Placement cell providing coding practice (such as CodeTantra), mock interviews, soft-skills training, and industry certification tracks (IBM, Oracle, Microsoft, Cisco, AWS). Verified annual placement numbers and recruiter lists should be confirmed directly with the university.",
+  "sources": [
+    {
+      "title": "Malla Reddy University Official Portal",
+      "url": "https://www.mallareddyuniversity.ac.in",
+      "verified_at": "2026-12-18"
+    }
+  ]
+}

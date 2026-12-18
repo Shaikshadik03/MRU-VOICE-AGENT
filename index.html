@@ -5,29 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MRU AI Admissions Counselor</title>
     <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Phosphor Icons for premium aesthetic icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <!-- Pinned Phosphor Icons version for predictable rendering -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- Settings Header -->
+        <!-- Header -->
         <header>
             <div class="logo">
-                <i class="ph ph-graduation-cap"></i>
-                <span>MRU Voice AI</span>
+                <i class="ph ph-graduation-cap" aria-hidden="true"></i>
+                <div class="logo-text">
+                    <span>MRU Voice AI</span>
+                    <span class="badge-prototype">Unofficial Prototype</span>
+                </div>
             </div>
-            <button id="settingsBtn" class="icon-btn" title="API Settings">
-                <i class="ph ph-gear"></i>
-            </button>
+            <div class="header-actions">
+                <button id="infoBtn" class="icon-btn" type="button" title="Verified University Info" aria-label="Verified University Info">
+                    <i class="ph ph-info" aria-hidden="true"></i>
+                </button>
+                <button id="enquiryOpenBtn" class="icon-btn" type="button" title="Enquiry & Counseling Booking" aria-label="Open Enquiry and Counseling Booking">
+                    <i class="ph ph-calendar-plus" aria-hidden="true"></i>
+                </button>
+                <a href="/admin" class="icon-btn" title="Admin Dashboard" aria-label="Open Admin Dashboard">
+                    <i class="ph ph-shield-check" aria-hidden="true"></i>
+                </a>
+                <button id="settingsBtn" class="icon-btn" type="button" title="Agent Settings" aria-label="Open Agent Settings">
+                    <i class="ph ph-gear" aria-hidden="true"></i>
+                </button>
+            </div>
         </header>
+
+        <!-- Prototype & Status Banner -->
+        <div class="notice-bar" id="noticeBar">
+            <span id="noticeText">Student-built demo · Verify official details on <a href="https://www.mallareddyuniversity.ac.in" target="_blank" rel="noopener noreferrer">mallareddyuniversity.ac.in</a></span>
+        </div>
+
+        <div class="alert-banner hidden" id="statusBanner" role="status" aria-live="polite"></div>
 
         <!-- Main Call Interface -->
         <main class="call-interface">
-            <div class="status-text" id="statusText">Agent is offline</div>
-            
+            <div class="status-text" id="statusText" aria-live="polite">Agent is offline</div>
+
             <div class="visualizer-container">
-                <div class="orb" id="voiceOrb">
+                <div class="orb" id="voiceOrb" aria-hidden="true">
                     <div class="ring ring-1"></div>
                     <div class="ring ring-2"></div>
                     <div class="ring ring-3"></div>
@@ -35,44 +58,210 @@
                 </div>
             </div>
 
-            <div class="transcript-container">
+            <div class="transcript-container" id="transcriptContainer" aria-live="polite">
                 <p id="userTranscript" class="transcript user">...</p>
-                <p id="aiTranscript" class="transcript ai">Ready to assist you.</p>
+                <p id="aiTranscript" class="transcript ai">Ready to assist you with Malla Reddy University admissions.</p>
             </div>
 
-            <div class="controls">
-                <button id="callBtn" class="call-btn start-call">
-                    <i class="ph-fill ph-phone-call"></i>
-                    <span id="callBtnText">Start Call</span>
+            <!-- Accessible Text Fallback Bar -->
+            <form id="textChatForm" class="text-chat-form" autocomplete="off">
+                <label for="textMessageInput" class="sr-only">Type an admissions question</label>
+                <input
+                    type="text"
+                    id="textMessageInput"
+                    maxlength="1000"
+                    placeholder="Or type a question (works without mic)..."
+                >
+                <button type="submit" id="sendTextBtn" class="send-btn" title="Send message" aria-label="Send message">
+                    <i class="ph-fill ph-paper-plane-right" aria-hidden="true"></i>
                 </button>
+            </form>
+
+            <div class="controls">
+                <div class="call-controls-row">
+                    <button id="callBtn" type="button" class="call-btn start-call">
+                        <i class="ph-fill ph-phone-call" aria-hidden="true"></i>
+                        <span id="callBtnText">Start Call</span>
+                    </button>
+                    <button id="muteTtsBtn" type="button" class="secondary-icon-btn" title="Toggle Voice Output" aria-label="Mute voice output" aria-pressed="false">
+                        <i class="ph ph-speaker-high" id="muteTtsIcon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="quickEnquiryBtn" type="button" class="pill-btn">
+                        <i class="ph ph-note-pencil" aria-hidden="true"></i>
+                        Submit Enquiry
+                    </button>
+                    <button id="quickBookingBtn" type="button" class="pill-btn">
+                        <i class="ph ph-calendar-check" aria-hidden="true"></i>
+                        Book Counseling
+                    </button>
+                    <a href="tel:+919497194971" class="pill-btn">
+                        <i class="ph ph-phone" aria-hidden="true"></i>
+                        Official Desk
+                    </a>
+                </div>
             </div>
         </main>
 
-        <!-- API Key Modal -->
-        <div id="settingsModal" class="modal">
+        <!-- Agent Settings Modal -->
+        <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" aria-hidden="true">
             <div class="modal-content glass-panel">
                 <div class="modal-header">
-                    <h2>Configuration</h2>
-                    <button id="closeSettingsBtn" class="icon-btn"><i class="ph ph-x"></i></button>
+                    <h2 id="settingsModalTitle">Agent Configuration</h2>
+                    <button id="closeSettingsBtn" type="button" class="icon-btn" aria-label="Close settings">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <p class="modal-desc">To make this demo work purely in your browser for free, enter a Gemini API Key. It stays on your device and is never sent to any server other than Google's API.</p>
-                    <div class="input-group">
-                        <label for="apiKey">Gemini API Key</label>
-                        <input type="password" id="apiKey" placeholder="AIzaSy...">
-                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="help-link">Get a free key here</a>
+                    <div class="server-status-card" id="serverStatusCard">
+                        <div>
+                            <strong>Backend AI Connection</strong>
+                            <p id="serverStatusText" class="muted-small">Checking server configuration...</p>
+                        </div>
+                        <span id="serverStatusBadge" class="status-pill">Checking</span>
                     </div>
-                    <div class="input-group">
-                        <label for="systemPrompt">Agent Prompt (Instructions)</label>
-                        <textarea id="systemPrompt" rows="6">You are an AI Admissions Counselor for Mallareddy University (MRU), Maisammaguda. Your job is to answer queries from prospective students about courses, fees, and placements. Be highly polite, concise, and professional. 
 
-Context:
-- Courses: B.Tech (CSE, IT, ECE), MBA, BBA.
-- Fees: Approx ₹1,00,000 per year for B.Tech.
-- Placements: Highest package is 14 LPA, average is 5 LPA. Top recruiters include TCS, Infosys, Amazon.
-Answer in 1-2 short sentences so the conversation flows naturally.</textarea>
+                    <div class="input-group">
+                        <label for="modelSelect">Gemini Model (Server-Side)</label>
+                        <select id="modelSelect"></select>
                     </div>
-                    <button id="saveSettingsBtn" class="primary-btn">Save & Close</button>
+
+                    <div class="split-row">
+                        <div class="input-group">
+                            <label for="speechLangSelect">Voice Language</label>
+                            <select id="speechLangSelect">
+                                <option value="en-IN">English (India)</option>
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="speechRateRange">Speech Speed (<span id="speechRateValue">1.0</span>x)</label>
+                            <input type="range" id="speechRateRange" min="0.8" max="1.3" step="0.1" value="1.0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="systemPrompt">Counselor Instructions</label>
+                            <button type="button" id="resetPromptBtn" class="text-link-btn">Reset to Verified Default</button>
+                        </div>
+                        <textarea id="systemPrompt" rows="5">You are an AI Admissions Counselor prototype for Malla Reddy University (MRU), Maisammaguda, Hyderabad. Answer prospective students politely and concisely in 1-3 short sentences suited for voice. Stick strictly to verified MRU programs and official contact channels, and direct students to mallareddyuniversity.ac.in or the enquiry/booking form for exact current fees and cutoffs.</textarea>
+                    </div>
+                    <button id="saveSettingsBtn" type="button" class="primary-btn">Save &amp; Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enquiry & Counseling Booking Modal -->
+        <div id="intakeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="intakeModalTitle" aria-hidden="true">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2 id="intakeModalTitle">Admissions Enquiry &amp; Counseling</h2>
+                    <button id="closeIntakeBtn" type="button" class="icon-btn" aria-label="Close enquiry and booking dialog">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="tab-bar" role="tablist" aria-label="Admissions forms">
+                        <button type="button" role="tab" id="tabEnquiry" class="tab-btn active" aria-selected="true" aria-controls="panelEnquiry">Enquiry</button>
+                        <button type="button" role="tab" id="tabAppointment" class="tab-btn" aria-selected="false" aria-controls="panelAppointment">Book Counseling</button>
+                    </div>
+
+                    <div id="intakeFeedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+
+                    <!-- Enquiry Tab -->
+                    <form id="enquiryForm" class="intake-form" role="tabpanel" aria-labelledby="tabEnquiry">
+                        <div class="input-group">
+                            <label for="enqName">Student Name *</label>
+                            <input type="text" id="enqName" required minlength="2" maxlength="120" placeholder="e.g., Ananya Reddy">
+                        </div>
+                        <div class="split-row">
+                            <div class="input-group">
+                                <label for="enqPhone">Phone Number *</label>
+                                <input type="tel" id="enqPhone" required maxlength="24" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="input-group">
+                                <label for="enqEmail">Email *</label>
+                                <input type="email" id="enqEmail" required maxlength="160" placeholder="student@example.com">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="enqProgram">Program of Interest *</label>
+                            <select id="enqProgram" required></select>
+                        </div>
+                        <div class="input-group">
+                            <label for="enqQualification">Qualification / Entrance Score</label>
+                            <input type="text" id="enqQualification" maxlength="120" placeholder="e.g., 12th MPC / TG EAPCET">
+                        </div>
+                        <div class="input-group">
+                            <label for="enqMessage">Question or Callback Request</label>
+                            <textarea id="enqMessage" rows="3" maxlength="1500" placeholder="Share your question about admissions, eligibility, or campus visit..."></textarea>
+                        </div>
+                        <button type="submit" id="submitEnquiryBtn" class="primary-btn">Submit Enquiry</button>
+                    </form>
+
+                    <!-- Appointment Booking Tab -->
+                    <form id="appointmentForm" class="intake-form hidden" role="tabpanel" aria-labelledby="tabAppointment">
+                        <div class="input-group">
+                            <label for="apptName">Student Name *</label>
+                            <input type="text" id="apptName" required minlength="2" maxlength="120" placeholder="e.g., Rahul Sharma">
+                        </div>
+                        <div class="split-row">
+                            <div class="input-group">
+                                <label for="apptPhone">Phone Number *</label>
+                                <input type="tel" id="apptPhone" required maxlength="24" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="input-group">
+                                <label for="apptEmail">Email *</label>
+                                <input type="email" id="apptEmail" required maxlength="160" placeholder="student@example.com">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="apptProgram">Program of Interest *</label>
+                            <select id="apptProgram" required></select>
+                        </div>
+                        <div class="split-row">
+                            <div class="input-group">
+                                <label for="apptDate">Preferred Date *</label>
+                                <input type="date" id="apptDate" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="apptTime">Time Slot *</label>
+                                <select id="apptTime" required></select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="apptMode">Counseling Mode *</label>
+                            <select id="apptMode" required>
+                                <option value="phone">Phone Call</option>
+                                <option value="video">Video Session</option>
+                                <option value="campus">In-Person Campus Visit</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="apptNotes">Notes (Optional)</label>
+                            <textarea id="apptNotes" rows="2" maxlength="1000" placeholder="Any specific topics you want to cover..."></textarea>
+                        </div>
+                        <button type="submit" id="submitAppointmentBtn" class="primary-btn">Confirm Counseling Slot</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verified University Information Modal -->
+        <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" aria-hidden="true">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2 id="infoModalTitle">Verified MRU Information</h2>
+                    <button id="closeInfoBtn" type="button" class="icon-btn" aria-label="Close verified university information">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="knowledgeModalBody">
+                    <p class="modal-desc">Loading verified university details...</p>
                 </div>
             </div>
         </div>

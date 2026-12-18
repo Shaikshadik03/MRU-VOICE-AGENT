@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRU Voice AI · Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
+    <style>
+        :root {
+            --bg-darker: #020617;
+            --bg-panel: rgba(15, 23, 42, 0.85);
+            --bg-card: rgba(30, 41, 59, 0.72);
+            --border: rgba(255, 255, 255, 0.12);
+            --primary: #3b82f6;
+            --secondary: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+        }
+        .hidden { display: none !important; }
+        body {
+            min-height: 100dvh;
+            background-color: var(--bg-darker);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.14) 0px, transparent 50%);
+            color: var(--text-main);
+            padding: 20px;
+        }
+        .shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.15rem;
+        }
+        .brand i { color: var(--primary); font-size: 1.45rem; }
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn.primary {
+            background: var(--primary);
+            border-color: transparent;
+            font-weight: 600;
+        }
+        .btn:hover { opacity: 0.92; }
+        .auth-card {
+            max-width: 440px;
+            margin: 48px auto;
+            padding: 24px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .auth-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.45; }
+        input, select {
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+        }
+        .error-box {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fecaca;
+            font-size: 0.88rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .stat-label { color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; }
+        .stat-value { font-size: 1.9rem; font-weight: 700; margin-top: 6px; }
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            border-color: transparent;
+            color: white;
+        }
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+        th, td {
+            text-align: left;
+            padding: 11px 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            vertical-align: top;
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            letter-spacing: 0.6px;
+        }
+        .muted { color: var(--text-muted); font-size: 0.82rem; }
+        .empty-state {
+            padding: 28px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header>
+            <div class="brand">
+                <i class="ph ph-shield-check" aria-hidden="true"></i>
+                <span>MRU Voice AI · Admissions Admin</span>
+            </div>
+            <div class="actions">
+                <a href="/" class="btn">
+                    <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                    Back to Voice Agent
+                </a>
+                <button type="button" id="refreshBtn" class="btn hidden">
+                    <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+                    Refresh
+                </button>
+                <button type="button" id="logoutBtn" class="btn hidden">
+                    <i class="ph ph-sign-out" aria-hidden="true"></i>
+                    Sign Out
+                </button>
+            </div>
+        </header>
+
+        <!-- Auth Gate (token stays in JS memory only, never localStorage) -->
+        <section id="authSection" class="auth-card">
+            <h2>Admin Sign In</h2>
+            <p>Enter the server <code>ADMIN_TOKEN</code> to review student enquiries, counseling appointments, and session logs. Tokens are held in page memory only.</p>
+            <div id="authError" class="error-box hidden" role="alert"></div>
+            <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+                <label for="adminTokenInput" style="font-size:0.82rem;color:var(--text-muted);">ADMIN TOKEN</label>
+                <input type="password" id="adminTokenInput" required placeholder="Enter server ADMIN_TOKEN">
+                <button type="submit" class="btn primary" style="justify-content:center;">Unlock Dashboard</button>
+            </form>
+        </section>
+
+        <!-- Dashboard Content -->
+        <main id="dashboardSection" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+            <section class="stats-grid" aria-label="Summary metrics">
+                <div class="stat-card">
+                    <div class="stat-label">Total Enquiries</div>
+                    <div class="stat-value" id="statTotalEnquiries">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">New Enquiries</div>
+                    <div class="stat-value" id="statNewEnquiries">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Scheduled Slots</div>
+                    <div class="stat-value" id="statScheduledAppts">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Call Sessions</div>
+                    <div class="stat-value" id="statTotalCalls">0</div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="toolbar">
+                    <div class="tabs" role="tablist">
+                        <button type="button" class="tab-btn active" data-tab="enquiries" role="tab" aria-selected="true">Enquiries</button>
+                        <button type="button" class="tab-btn" data-tab="appointments" role="tab" aria-selected="false">Appointments</button>
+                        <button type="button" class="tab-btn" data-tab="calls" role="tab" aria-selected="false">Call Logs</button>
+                    </div>
+                    <div class="filters" id="filterControls">
+                        <input type="search" id="searchInput" placeholder="Search name, email, program...">
+                        <select id="statusFilter">
+                            <option value="">All statuses</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dashboardAlert" class="error-box hidden" role="status"></div>
+
+                <div class="table-wrap" id="tableContainer"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
